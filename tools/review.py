@@ -231,21 +231,40 @@ def section_diff(snap, prev):
 
 
 def build_draft(snap, prev):
+    asof = snap["asof"]
+    prev_asof = prev["asof"] if prev else None
+    prev_link = (f"[← 上一日（{prev_asof}）]({{{{ '/reviews/{prev_asof}.html' | relative_url }}}}) ・ "
+                 if prev_asof else "")
+    nav = (f"{prev_link}[📋 所有覆盤歷史]({{{{ '/stan-weinstein-review-log.html' | relative_url }}}})"
+           " ・ [🏠 首頁]({{ '/' | relative_url }})")
     parts = [
-        f"# 覆盤 {snap["asof"]}（草稿）",
+        "---",
+        f"title: 市況覆盤 {asof} — Stage Analysis",
+        "---",
         "",
-        f"> 由 `tools/review.py` 生成：{snap["generated"]}。數字全部由程式計，",
-        "> 人手只補「判讀」同「結論」，唔好改上面嘅數。",
+        f"# 📊 市況覆盤：{asof}",
+        "",
+        nav,
+        "",
+        f"> **數據截止**：美股 {asof} 收市 ｜ 由 `tools/review.py` 生成：{snap['generated']}。",
+        "> 數字全部由程式計，人手只補「判讀」同「結論」，唔好改上面嘅數。",
         "",
         "## 0. 一頁摘要",
         "",
-        "（待填：3–5 條 bullet，每條要有一條數據支持）",
+        "（待填：3–6 條 bullet，每條要有一條數據支持）",
+        "",
+        f"![{asof} 三大指數走勢]({{{{ '/assets/img/{asof}/indices.svg' | relative_url }}}})",
         "",
         section_indices(snap),
+        f"![{asof} 市場廣度]({{{{ '/assets/img/{asof}/breadth.svg' | relative_url }}}})",
+        "",
         section_breadth(snap),
         section_days(snap),
+        f"![{asof} 板塊單日表現]({{{{ '/assets/img/{asof}/sectors.svg' | relative_url }}}})",
+        "",
         section_sectors(snap),
         section_risk(snap),
+        section_stocks(snap),
         section_gaps(snap),
         section_diff(snap, prev),
         "### 9. 覆核清單",
@@ -254,6 +273,12 @@ def build_draft(snap, prev):
         "- [ ] 聯儲局定價（CME FedWatch / Fisclear）有冇變",
         "- [ ] 大型業績、指數成分股調整",
         "- [ ] 上一版判斷今日仍然成立？唔成立就寫「修訂」",
+        "",
+        "---",
+        "",
+        nav,
+        "",
+        "*以上為技術分析框架應用，**唔構成投資建議**。*",
         "",
     ]
     return "\n".join(parts)
@@ -321,8 +346,9 @@ def main():
     print()
     print("下一步：")
     print("  1) 睇 drafts/%s.md，補「判讀」同「結論」" % snap_name)
-    print("  2) 貼入 stan-weinstein-review-log.md（新增一節，唔改舊節）")
-    print("  3) make publish MSG=\"review %s\"" % snap_name)
+    print("  2) 存成每日專頁 reviews/%s.md（並喺上一日頁底加上「下一日」連結）" % snap_name)
+    print("  3) 更新 stan-weinstein-review-log.md 同 index.md（最新覆盤置頂）")
+    print("  4) make check && make publish MSG=\"review %s\"" % snap_name)
 
 
 if __name__ == "__main__":

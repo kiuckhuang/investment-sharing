@@ -58,13 +58,46 @@ def _get(url, tries=3, timeout=25):
 def _num(text):
     if text is None:
         return 0.0
-    s = str(text).replace(",", "").replace("$", "").strip()
+    s = str(text).replace(",", "").replace("$", "").replace("%", "").strip()
     if not s or s in {"N/A", "--"}:
         return 0.0
     try:
         return float(s)
     except ValueError:
         return 0.0
+
+
+def fetch_cnbc_bars(syms, chunk_size=25):
+    """用 CNBC 批量報價補齊最新一個已收市交易日（解決 Nasdaq API 節假日延遲）。"""
+    out = {}
+    for i in range(0, len(syms), chunk_size):
+        batch = syms[i:i + chunk_size]
+        url = ("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol"
+               f"?symbols={'|'.join(batch)}&requestMethod=itv&noform=1&partnerId=2&fund=1"
+               "&exthrs=0&output=json&events=1")
+        payload = _get(url, tries=2, timeout=20)
+        if not payload:
+            continue
+        try:
+            doc = json.loads(payload)
+            items = doc["FormattedQuoteResult"]["FormattedQuote"]
+            if isinstance(items, dict):
+                items = [items]
+        except Exception:  # noqa: BLE001
+            continue
+        for item in items:
+            sym = item.get("symbol", "")
+            raw_time = str(item.get("last_time") or "")
+            day = raw_time[:10]
+            if len(day) != 10 or day[4] != "-" or day[7] != "-":
+                continue
+            o, h, l, c, v = (_num(item.get("open")), _num(item.get("high")),
+                             _num(item.get("low")), _num(item.get("last")),
+                             _num(item.get("volume")))
+            if not (o and h and l and c and v):
+                continue
+            out[sym] = {"date": day, "open": o, "high": h, "low": l, "close": c, "volume": v}
+    return out
 
 
 def parse_nasdaq(payload):
@@ -114,16 +147,17 @@ def expected_session():
     """美股最近一個應該有收市數據嘅交易日（用 ET 時間粗略判斷）。"""
     now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)
     day = now.date()
-    while day.weekday() >= 5:
-        day -= dt.timedelta(days=1)
-    if now.hour < 16 or (now.hour == 16 and now.minute < 20):
+    if day.weekday() >= 5:
+        while day.weekday() >= 5:
+            day -= dt.timedelta(days=1)
+    elif now.hour < 16 or (now.hour == 16 and now.minute < 20):
         day -= dt.timedelta(days=1)
         while day.weekday() >= 5:
             day -= dt.timedelta(days=1)
     return day.isoformat()
 
 
-def fetch_history(sym, not_before=None, span_days=760, pause=0.9, verbose=True):
+def fetch_history(sym, not_before=None, span_days=760, pause=0.5, verbose=True):
     """取 ~2 年日線。cache 已經去到 not_before 或之後就唔重複抓。"""
     not_before = not_before or expected_session()
     rows = _read_cache(sym, not_before)
@@ -153,6 +187,27 @@ def fetch_history(sym, not_before=None, span_days=760, pause=0.9, verbose=True):
         print(f"  {sym:<6} OK   {last}  {len(rows)} 根", flush=True)
     time.sleep(pause)
     return rows
+
+
+def supplement_cnbc(data, not_before=None, verbose=True):
+    """若 Nasdaq 歷史 API 落後於最近交易日，批量以 CNBC 收市報價補齊最後一根日線。"""
+    not_before = not_before or expected_session()
+    lagging = [sym for sym, rows in data.items() if rows and rows[-1]["date"] < not_before]
+    if not lagging:
+        return 0
+    bars = fetch_cnbc_bars(lagging)
+    added = 0
+    for sym in lagging:
+        bar = bars.get(sym)
+        rows = data[sym]
+        if bar and bar["date"] > rows[-1]["date"] and bar["date"] <= not_before:
+            rows.append(bar)
+            _write_cache(sym, rows)
+            added += 1
+    if verbose and added:
+        sample_day = next(iter(bars.values()))["date"]
+        print(f"  [CNBC 補齊] {added}/{len(lagging)} 隻補上 {sample_day} 日線", flush=True)
+    return added
 
 
 def fetch_quotes():
@@ -190,12 +245,15 @@ def load_all(not_before=None, verbose=True):
     data = {}
     for sym in ETF + STOCKS:
         data[sym] = fetch_history(sym, not_before=not_before, verbose=verbose)
+    supplement_cnbc(data, not_before=not_before, verbose=verbose)
     return data, fetch_quotes()
 
 
 if __name__ == "__main__":
     if "--check" in sys.argv:
-        rows = fetch_history("SPY", verbose=True)
+        data = {"SPY": fetch_history("SPY", verbose=True)}
+        supplement_cnbc(data, verbose=True)
+        rows = data["SPY"]
         print(f"SPY 最新 {rows[-1] if rows else None}")
         print(json.dumps(fetch_quotes(), ensure_ascii=False, indent=2)[:800])
     else:

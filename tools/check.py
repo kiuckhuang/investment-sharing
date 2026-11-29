@@ -88,28 +88,38 @@ def check_images(snapshots):
 
 def check_links():
     print("[4/5] 頁面連結")
-    root_md = [p for p in glob.glob(os.path.join(ROOT, "*.md"))]
+    pages = sorted(glob.glob(os.path.join(ROOT, "*.md"))
+                   + glob.glob(os.path.join(ROOT, "reviews", "*.md")))
     missing = 0
-    for path in root_md:
+    for path in pages:
+        rel = os.path.relpath(path, ROOT)
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
         for ref in re.findall(r"assets/[\w./-]+", text):
             if "YYYY" in ref or "*" in ref:  # 文件裡面嘅佔位符
                 continue
             if not os.path.exists(os.path.join(ROOT, ref)):
-                fail(f"{os.path.basename(path)} 引用咗唔存在嘅 {ref}")
+                fail(f"{rel} 引用咗唔存在嘅 {ref}")
                 missing += 1
-    # 首頁指向嘅頁面要存在
-    index = os.path.join(ROOT, "index.md")
-    if os.path.exists(index):
-        with open(index, encoding="utf-8") as fh:
-            text = fh.read()
-        for page in re.findall(r"/[\w-]+\.html", text):
-            target = os.path.join(ROOT, page.lstrip("/")[:-5] + ".md")
+        for page in re.findall(r"'/([\w/-]+\.html)'", text):
+            if "YYYY" in page:
+                continue
+            target = os.path.join(ROOT, page[:-5] + ".md")
             if not os.path.exists(target):
-                fail(f"index.md 連結 {page} 但冇對應嘅 markdown")
+                fail(f"{rel} 連結 /{page} 但冇對應嘅 markdown")
+                missing += 1
+    # 確認所有 reviews/*.md 都有列入歷史總覽
+    log_path = os.path.join(ROOT, "stan-weinstein-review-log.md")
+    review_files = sorted(glob.glob(os.path.join(ROOT, "reviews", "*.md")))
+    if os.path.exists(log_path) and review_files:
+        with open(log_path, encoding="utf-8") as fh:
+            log_text = fh.read()
+        for rf in review_files:
+            slug = os.path.basename(rf)[:-3]
+            if f"/reviews/{slug}.html" not in log_text:
+                warn(f"reviews/{slug}.md 未列入 stan-weinstein-review-log.md")
     if not missing:
-        ok("首頁同報告引用嘅檔案都存在")
+        ok(f"全部 {len(pages)} 頁嘅圖片同內部連結都存在")
 
 
 PRIVATE = [

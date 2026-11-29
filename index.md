@@ -6,13 +6,28 @@ title: 投資分享 · Stage Analysis 與市場觀察
 
 > 用技術分析框架（Stage Analysis）驗證市場觀點，記錄「事前講咗咩、事後發生咩」。唔賣藥、唔帶貨、唔收費。
 
-## 📄 報告列表
+## 🔥 最新市況覆盤
+
+- **[2026-11-27 市況覆盤（覆盤 #4）]({{ '/reviews/2026-11-27.html' | relative_url }})** — 感恩節後半日市全面造好：SPY +1.62% 收 728.32（逼近 200 日線 733.35）、三大指數缺口未補、廣度由 33% 升至 40%、VIX 跌穿 25 至 23.81；惟半日縮量未達 FTD 門檻，下週一（11/30）全日市量能係關鍵。
+
+## 📅 每日市況覆盤歷史（每頁一日）
+
+> 全部覆盤獨立成頁，保留原文只增不改；完整指標對照表見 [**覆盤歷史總覽**]({{ '/stan-weinstein-review-log.html' | relative_url }})。
+
+| 數據日期 | 覆盤專頁 | 重點摘要 |
+|---|---|---|
+| <span class="nowrap">2026-11-27</span> | [**覆盤 #4 — 2026-11-27**]({{ '/reviews/2026-11-27.html' | relative_url }}) | 半日市跳空造好（SPY 728.32 +1.62%、QQQ +2.69%）、廣度 33%→40%、VIX 23.81；半日縮量未成 FTD，11/30 睇 200 日線 |
+| <span class="nowrap">2026-11-25</span> | [**覆盤 #3 — 2026-11-25**]({{ '/reviews/2026-11-25.html' | relative_url }}) | 單日反轉（SPY 低位反彈 +3.06%、收喺區間 92.5%）但未達 FTD 門檻、派貨日升至 10 個 |
+| <span class="nowrap">2026-11-24</span> | [**覆盤 #2 — 2026-11-24**]({{ '/reviews/2026-11-24.html' | relative_url }}) | 反彈一日完結但屬「換馬」：SOXX −8.27%、大型科技入 Stage 4，資金轉去醫療／生科；廣度 33% 未動 |
+| <span class="nowrap">2026-11-23</span> | [**覆盤 #1 — 2026-11-23**]({{ '/reviews/2026-11-23.html' | relative_url }}) | 消息＋空頭回補反彈，指數缺口即日補、分布日 9 個未清、信貸／美元唔配合 → 熊市反彈，減倉窗口已開 |
+
+## 📄 專題報告與方法
 
 | 日期 | 報告 | 內容 |
 |---|---|---|
-| <span class="nowrap">2026-11-22</span> | [**Stan Weinstein 訪問驗證 × 後市行動手冊**]({{ '/stan-weinstein-stage-analysis-2026-11.html' | relative_url }}) | 逐字核對 TraderLion 訪問（2026-11-09）；驗證 SPY **725**、RUT **2716** 兩個關鍵位；QQQ Stage 3→4 判斷；11/20 爆邊後嘅持倉、短線、中長線行動；關鍵價位表與情境推演 |
-| <span class="nowrap">2026-11-29</span> | [**覆盤與修訂記錄 🔄**]({{ '/stan-weinstein-review-log.html' | relative_url }}) | 按日期記錄「當時點講、後來點樣」。**覆盤 #3（11/29）**：11/25 單日反轉（低位反彈 3.06%、收喺區間 92%）但未達 FTD 門檻、派貨日升至 10 個；下週一係第 5 個交易日。**覆盤 #2（11/25）**：反彈一日完結但屬「換馬」——SOXX −8.27%、大型科技入 Stage 4，資金轉去醫療／生科；廣度 33% 未動、FTD 第 3 日未合資格。**覆盤 #1（11/24）**：11/23 反彈屬消息+空回補，減倉窗口已開 |
-| <span class="nowrap">2026-11-24</span> | [**方法與流程 🧪**]({{ '/method.html' | relative_url }}) | 固定嘅判讀門檻（Stage／派貨日／FTD／廣度）、覆盤九節結構、數據來源、歷史政策「只增不改」——點解隔幾個月都比較得到 |
+| <span class="nowrap">2026-11-29</span> | [**覆盤歷史總覽 🔄**]({{ '/stan-weinstein-review-log.html' | relative_url }}) | 按美股收市日期索引全部每日覆盤專頁，附 SPY／QQQ／廣度／派貨日／FTD 一覽表 |
+| <span class="nowrap">2026-11-22</span> | [**Stan Weinstein 訪問驗證 × 後市行動手冊**]({{ '/stan-weinstein-stage-analysis-2026-11.html' | relative_url }}) | 逐字核對 TraderLion 訪問（2026-11-09）；驗證 SPY **725**、RUT **2716** 兩個關鍵位；QQQ Stage 3→4 判斷；11/20 爆邊後嘅持倉、短線、中長線行動（凍結存檔） |
+| <span class="nowrap">2026-11-24</span> | [**方法與流程 🧪**]({{ '/method.html' | relative_url }}) | 固定嘅判讀門檻（Stage／派貨日／FTD／廣度）、覆盤九節結構、數據來源、歷史政策「只增不改」 |
 
 ## 🧭 呢個站係咩
 

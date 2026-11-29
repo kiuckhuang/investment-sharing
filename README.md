@@ -10,8 +10,9 @@
 
 | 檔案 | 用途 |
 |---|---|
+| `reviews/YYYY-MM-DD.md` | 每日市況覆盤專頁（**只增不改**，以美股收市日期命名，附上一日／下一日導航） |
+| `stan-weinstein-review-log.md` | 覆盤歷史總覽（索引全部每日專頁與核心指標） |
 | `stan-weinstein-stage-analysis-2026-11.md` | 原始驗證報告（凍結，不再改） |
-| `stan-weinstein-review-log.md` | 覆盤記錄（**只增不改**，新一節放最上面） |
 | `method.md` | 方法與流程（公開） |
 | `docs/PLAYBOOK.md` | 內部作業手冊（唔上站） |
 

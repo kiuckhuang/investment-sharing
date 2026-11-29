@@ -96,7 +96,14 @@ def chart_indices(history, snap, path, months=3):
                      fontsize=11.5, loc="left")
         ax.legend(fontsize=7.5, loc="upper left", ncol=4, framealpha=0.9)
         _dates_axis(ax)
-    fig.suptitle(f"{snap["asof"]}　三大指數：反彈之後仲未收復 200 日線", fontsize=13.5)
+    above200 = sum(1 for sym in figs if (snap["symbols"].get(sym) or {}).get("vs200", -1) > 0)
+    if above200 == 0:
+        subtitle = "三大指數仍在 200 日線之下"
+    elif above200 == len(figs):
+        subtitle = "三大指數全部企穩 200 日線之上"
+    else:
+        subtitle = f"三大指數走勢（{above200}/3 高於 200 日線）"
+    fig.suptitle(f"{snap['asof']}　{subtitle}", fontsize=13.5)
     fig.tight_layout(rect=[0, 0, 1, 0.97])
     fig.savefig(path, metadata={"Date": None})
     plt.close(fig)
