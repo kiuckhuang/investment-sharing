@@ -10,3 +10,7 @@ __pycache__/
 *.pyc
 tools/.cache/
 drafts/
+
+# 交接文件（本機專用，含完整對話同本機路徑）
+.handover/
+/AGENTS.md
