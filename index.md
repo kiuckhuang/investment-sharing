@@ -8,7 +8,7 @@ title: 投資分享 · Stage Analysis 與市場觀察
 
 ## 🔥 最新市況覆盤
 
-- **[2026-11-27 市況覆盤（覆盤 #4）]({{ '/reviews/2026-11-27.html' | relative_url }})** — 感恩節後半日市全面造好：SPY +1.62% 收 728.32（逼近 200 日線 733.35）、三大指數缺口未補、廣度由 33% 升至 40%、VIX 跌穿 25 至 23.81；惟半日縮量未達 FTD 門檻，下週一（11/30）全日市量能係關鍵。
+- **[2026-12-11 市況覆盤（覆盤 #5）]({{ '/reviews/2026-12-11.html' | relative_url }})** — 兩週反彈確認假突破：SPY 12/01–03 站上 200 日線惟全程無合格 FTD，12/10（FOMC 翌日）急挫 −2.93% 收 703.50，12/11 弱反彈收 705.29（+0.25%，收盤位置僅 36.3%）；廣度跌入超賣區（19%→23%）、Stage 4 增至 30 隻、UUP 破 30、HYG 穿 −3.5%。下週關鍵防線：SPY 695.45 / 686.75。
 
 ## 📅 每日市況覆盤歷史（每頁一日）
 
@@ -16,6 +16,7 @@ title: 投資分享 · Stage Analysis 與市場觀察
 
 | 數據日期 | 覆盤專頁 | 重點摘要 |
 |---|---|---|
+| <span class="nowrap">2026-12-11</span> | [**覆盤 #5 — 2026-12-11**]({{ '/reviews/2026-12-11.html' | relative_url }}) | 兩週反彈假突破失敗、12/10 急挫 −2.93% 後弱勢企穩（SPY 705.29）；廣度 23%、Stage 4 升至 30 隻、UUP 破 30、HYG 穿 −3.5%；下週守 695.45 / 686.75 |
 | <span class="nowrap">2026-11-27</span> | [**覆盤 #4 — 2026-11-27**]({{ '/reviews/2026-11-27.html' | relative_url }}) | 半日市跳空造好（SPY 728.32 +1.62%、QQQ +2.69%）、廣度 33%→40%、VIX 23.81；半日縮量未成 FTD，11/30 睇 200 日線 |
 | <span class="nowrap">2026-11-25</span> | [**覆盤 #3 — 2026-11-25**]({{ '/reviews/2026-11-25.html' | relative_url }}) | 單日反轉（SPY 低位反彈 +3.06%、收喺區間 92.5%）但未達 FTD 門檻、派貨日升至 10 個 |
 | <span class="nowrap">2026-11-24</span> | [**覆盤 #2 — 2026-11-24**]({{ '/reviews/2026-11-24.html' | relative_url }}) | 反彈一日完結但屬「換馬」：SOXX −8.27%、大型科技入 Stage 4，資金轉去醫療／生科；廣度 33% 未動 |
@@ -25,7 +26,7 @@ title: 投資分享 · Stage Analysis 與市場觀察
 
 | 日期 | 報告 | 內容 |
 |---|---|---|
-| <span class="nowrap">2026-11-29</span> | [**覆盤歷史總覽 🔄**]({{ '/stan-weinstein-review-log.html' | relative_url }}) | 按美股收市日期索引全部每日覆盤專頁，附 SPY／QQQ／廣度／派貨日／FTD 一覽表 |
+| <span class="nowrap">2026-12-12</span> | [**覆盤歷史總覽 🔄**]({{ '/stan-weinstein-review-log.html' | relative_url }}) | 按美股收市日期索引全部每日覆盤專頁，附 SPY／QQQ／廣度／派貨日／FTD 一覽表 |
 | <span class="nowrap">2026-11-22</span> | [**Stan Weinstein 訪問驗證 × 後市行動手冊**]({{ '/stan-weinstein-stage-analysis-2026-11.html' | relative_url }}) | 逐字核對 TraderLion 訪問（2026-11-09）；驗證 SPY **725**、RUT **2716** 兩個關鍵位；QQQ Stage 3→4 判斷；11/20 爆邊後嘅持倉、短線、中長線行動（凍結存檔） |
 | <span class="nowrap">2026-11-24</span> | [**方法與流程 🧪**]({{ '/method.html' | relative_url }}) | 固定嘅判讀門檻（Stage／派貨日／FTD／廣度）、覆盤九節結構、數據來源、歷史政策「只增不改」 |
 
@@ -43,4 +44,4 @@ title: 投資分享 · Stage Analysis 與市場觀察
 
 ---
 
-*Last updated: 2026-11-29 ・ [GitHub Repo](https://github.com/kiuckhuang/investment-sharing)*
+*Last updated: 2026-12-12 ・ [GitHub Repo](https://github.com/kiuckhuang/investment-sharing)*
