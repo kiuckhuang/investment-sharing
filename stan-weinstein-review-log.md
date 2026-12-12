@@ -4,7 +4,7 @@ title: 覆盤與修訂記錄（每日一頁歷史）— Stage Analysis
 
 # 📋 覆盤與修訂記錄（每日一頁）
 
-[← 返回首頁]({{ '/' | relative_url }}) ・ [📄 原報告（11/22 凍結版）]({{ '/stan-weinstein-stage-analysis-2026-11.html' | relative_url }}) ・ [🧪 方法與流程]({{ '/method.html' | relative_url }})
+[← 返回首頁]({{ '/' | relative_url }}) ・ [📄 原報告（11/22 凍結版）]({{ '/stan-weinstein-stage-analysis-2026-11.html' | relative_url }}) ・ [🧪 方法與流程]({{ '/method.html' | relative_url }}) ・ [📚 參考與術語對照]({{ '/reference.html' | relative_url }})
 
 > **結構說明**：為咗方便翻查每日市況同追蹤歷史演變，每次覆盤獨立成頁（`/reviews/YYYY-MM-DD.html`，以**美股收市日期**命名），每頁頂部同底部均有「上一日／下一日」導航。所有歷史頁面維持**只增不改**；如有修訂會喺新一頁列明。
 

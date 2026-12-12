@@ -65,8 +65,8 @@ def stage_label(close, s50, s150, s200, slope200):
     if above200 and slope200 <= 0:
         detail = "價 > 200 日線但 200 日線轉平／向下"
         return ("3", detail)
-    if (not above200) and abs(slope200) <= 0.3:
-        detail = "價喺 200 日線附近、200 日線橫行"
+    if (not above200) and abs(slope200) <= 0.3 and (close / s200 - 1) * 100 >= -3.0:
+        detail = "價喺 200 日線附近（3% 內）、200 日線橫行"
         return ("1", detail)
     if not above200:
         detail = "價 < 200 日線、200 日線未確認向下"

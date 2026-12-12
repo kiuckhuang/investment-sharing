@@ -28,6 +28,7 @@ title: 投資分享 · Stage Analysis 與市場觀察
 |---|---|---|
 | <span class="nowrap">2026-12-12</span> | [**覆盤歷史總覽 🔄**]({{ '/stan-weinstein-review-log.html' | relative_url }}) | 按美股收市日期索引全部每日覆盤專頁，附 SPY／QQQ／廣度／派貨日／FTD 一覽表 |
 | <span class="nowrap">2026-11-22</span> | [**Stan Weinstein 訪問驗證 × 後市行動手冊**]({{ '/stan-weinstein-stage-analysis-2026-11.html' | relative_url }}) | 逐字核對 TraderLion 訪問（2026-11-09）；驗證 SPY **725**、RUT **2716** 兩個關鍵位；QQQ Stage 3→4 判斷；11/20 爆邊後嘅持倉、短線、中長線行動（凍結存檔） |
+| <span class="nowrap">2026-12-12</span> | [**參考與術語對照 📚**]({{ '/reference.html' | relative_url }}) | Stan Weinstein 四階段詳解、對照 Rodrigue 泡沫四階段（Bubble Stages），以及 FTD／派貨日／廣度／HYG／VIX 等中英術語對照 |
 | <span class="nowrap">2026-11-24</span> | [**方法與流程 🧪**]({{ '/method.html' | relative_url }}) | 固定嘅判讀門檻（Stage／派貨日／FTD／廣度）、覆盤九節結構、數據來源、歷史政策「只增不改」 |
 
 ## 🧭 呢個站係咩
